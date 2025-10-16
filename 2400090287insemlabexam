@@ -1,0 +1,44 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, Link, Outlet } from "react-router-dom";
+
+function Dashboard() {
+  return (
+    <div>
+      <h1>Dashboard</h1>
+      <nav>
+        <ul>
+          <li><Link to="profile">Profile</Link></li>
+          <li><Link to="settings">Settings</Link></li>
+        </ul>
+      </nav>
+
+      {/* Outlet renders the nested routes */}
+      <Outlet />
+    </div>
+  );
+}
+
+function Profile() {
+  return <h2>Profile Page</h2>;
+}
+
+function Settings() {
+  return <h2>Settings Page</h2>;
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Parent Route */}
+        <Route path="/dashboard" element={<Dashboard />}>
+          {/* Nested Routes */}
+          <Route path="profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
